@@ -4,132 +4,76 @@
 # DATE :31/10/2026
 # AIM
 To perform data analytics on a given dataset using Python and Pandas, understand the characteristics of the dataset, identify different types of data, examine missing values, and prepare the dataset for further analysis and machine learning.
-# INTRODUCTION
-Data Analytics is the process of examining, cleaning, transforming, and interpreting
-data to discover useful information, patterns, and relationships.
-A dataset usually contains:
-1. Rows – individual observations or records.
-2. Columns – attributes or features describing each record.
-3. Numerical data – values represented by numbers.
-4. Categorical data – values represented by categories or labels.
-
-In this experiment, the dataset contains information about customers and their
-purchasing behavior. The four attributes are:
-
-Country, Age, Salary, and Purchased.
-
-The uploaded notebook shows that the dataset contains 10 records and 4 columns. 
-
 # THEORY
-1. What is Data Analytics?
+Data Analytics is the process of examining, cleaning, transforming, and interpreting data to obtain useful information and identify
+meaningful patterns. It is an important step before applying statistical methods or Machine Learning algorithms.
+Python provides several libraries for data analysis, among which Pandas is widely used for handling structured datasets. Pandas provides a
+DataFrame structure that allows users to easily load, inspect, clean, and analyze data.
+The main steps involved in dataset analysis are:
+Loading the Dataset – The dataset can be imported using Pandas functions such as read_csv(). Understanding the Dataset – The number of
+rows, columns, column names, and data types can be identified. Checking Missing Values – Missing or null values are detected using
+functions such as isnull(). Statistical Analysis – Functions such as describe() provide statistical information about numerical data. Data
+Cleaning – Duplicate records and missing values can be removed or replaced. Data Visualization – Graphs and charts can be used to
+understand patterns and relationships in the data. import pandas as pd
+## PROCEDURE
+    1.Import the Pandas library to work with the dataset.
+    2.Load the dataset using pd.read_csv() and store it in a DataFrame.
+    3.Display the first five records using head().
+    4.Display the shape of the dataset using shape.
+    5.Display the column names using columns.
+    6.Display the data types of each column using dtypes.
+    7.Display complete dataset information using info().
+    8.Display the statistical summary using describe().
+    9.Check for missing values using isnull().sum().
+    10.Check for duplicate rows using duplicated().sum().
+    11.Remove duplicate rows using drop_duplicates().
+    12.Display the dataset after removing duplicates.
+## CODE
+    from google.colab import drive
+    drive.mount('/content/drive')
+    import pandas as pd
+    df = pd.read_csv('/content/drive/My Drive/Data.csv')
+    df.head()
+    print("\nDataset Shape:")
+    print(df.shape)
 
-Data Analytics is the systematic process of studying data to obtain meaningful
-information.
 
-The general data analytics process is:
+    print("\nColumn Names:")
+    print(df.columns)
 
-Data Collection → Data Understanding → Data Cleaning → Data Transformation →
-Data Analysis → Interpretation
 
-For example, an e-commerce company may collect customer information such as:
-1. Country
-2. Age
-3. Salary
-4. Product purchased
-   
-By analyzing this information, the company can identify customer purchasing patterns.
+    print("\nData Types:")
+    print(df.dtypes)
 
-# DATASET
-Publicly Available Dataset
 
-1. A publicly available dataset is a collection of data that is made accessible to students, researchers, developers, or the general public.
-2. It can usually be downloaded or accessed online for analysis and research.
-3. Public datasets are commonly used for:
-    1. Data Analytics
-    2. Data Science
-    3. Machine Learning
-    4. Artificial Intelligence
-    5. Research
-    6. Laboratory experiments
-4. Public datasets may be available in formats such as:
-    1. CSV
-    2. Excel
-    3. JSON
-    4. XML
-    5. Text
-    6. Images
-    7. Audio
-5. Examples of public dataset sources:
-    1. UCI Machine Learning Repository
-    2. Kaggle
-    3. Government Open Data Portals
-    4. Google BigQuery Public Datasets
-6. India’s Open Government Data Platform (data.gov.in) provides publicly accessible datasets in areas such as education, health, environment, economy, and science and technology.
-7. Public datasets are useful because they allow students to practice analytics without collecting data themselves.
+    print("\nDataset Information:")
+    df.info()
 
-Examples:
+    print("\nStatistical Summary:")
+    print(df.describe())
 
-1. Iris Dataset – flower classification
-2. Heart Disease Dataset – healthcare analysis
-3. Student Performance Dataset – education analytics
-4. Online Retail Dataset – customer purchasing analysis
-5. Weather Dataset – environmental analysis
 
-Real-Time Dataset
+    print("\nMissing Values:")
+    print(df.isnull().sum())
 
-1. A real-time dataset contains data that is generated or collected continuously from a real-world system.
-2. The data is made available for processing and analysis immediately or with very little delay after it is generated.
-3. Real-time data is often produced by:
-    1. Sensors
-    2. IoT devices
-    3. Mobile applications
-    4. GPS devices
-    5. Smart meters
-    6. Websites
-    7. Financial systems
-    8. Medical devices
-4. Real-time data can continuously change as new observations arrive.
-5. It is commonly used for real-time monitoring, prediction, and decision-making.
 
-Examples
+    print("\nDuplicate Rows:")
+    print(df.duplicated().sum())
 
-1. Smart Traffic
-    1. Vehicle speed
-    2. Vehicle count
-    3. Traffic density
-    4. Location
-2. Smart Grid
-    1. Electricity consumption
-    2. Voltage
-    3. Current
-    4. Power usage
-    5. Smart-meter readings
-3. Healthcare
-    1. Heart rate
-    2. Blood pressure
-    3. Temperature
-    4. Oxygen level
-4. Weather
-    1. Temperature
-    2. Humidity
-    3. Rainfall
-    4. Wind speed
-5. Banking
-    1. Transactions
-    2. Payments
-    3. Account activity
-6. E-Commerce
-    1. Customer clicks
-    2. Product views
-    3. Orders
-    4. Purchases
-7. Transportation
-    1. Vehicle location
-    2. Speed
-    3. Travel time
-    4. Traffic conditions
-   
-# RESULT
 
-Thus, the dataset and data analytics concepts were studied successfully, including
-publicly available and real-time datasets and their applications.
+    df = df.drop_duplicates()
+
+
+    print("\nDataset after removing duplicates:")
+    print(df.head())
+
+ ## OUTPUT
+ <img width="660" height="681" alt="image" src="https://github.com/user-attachments/assets/a7aace4d-8166-452a-8a4f-2f5c97fc2b0f" />
+<img width="411" height="522" alt="image" src="https://github.com/user-attachments/assets/46b56ad3-7db8-4e66-ac54-5b09b94c665d" />
+
+
+## RESULT
+Thus, data analytics was successfully performed on the given dataset using Python and Pandas. The characteristics, structure, dimensions,
+data types, missing values, and duplicate records of the dataset were identified.
+The dataset was successfully examined and cleaned, making it suitable for further data analysis, visualization, and Machine Learning
+applications.
